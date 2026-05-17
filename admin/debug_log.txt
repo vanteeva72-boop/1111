@@ -1,0 +1,552 @@
+Array
+(
+    [title] => ываывавыа
+    [category] => Подрядным организациям
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Подрядным организациям
+            [title] => ываывавыа
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => Vybor_metoda_upravlenia_proektom_vnedrenia (1).docx
+                    [full_path] => Vybor_metoda_upravlenia_proektom_vnedrenia (1).docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php12E9.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => zsxzxzxzxazx
+    [category] => 
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [title] => zsxzxzxzxazx
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpE1DF.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 11111111111
+    [category] => Сертификаты соответствия ИСМ
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Сертификаты соответствия ИСМ
+            [title] => 11111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => tender_1778799044_________________.docx
+                    [full_path] => tender_1778799044_________________.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpB722.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => роллллллллллллллллл
+    [category] => Подрядным организациям
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Подрядным организациям
+            [title] => роллллллллллллллллл
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа.docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php79A0.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 1111111111111111111111
+    [category] => Подрядным организациям
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Подрядным организациям
+            [title] => 1111111111111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => Реконструкция инженерных сетей.pdf
+                    [full_path] => Реконструкция инженерных сетей.pdf
+                    [type] => application/pdf
+                    [tmp_name] => C:\xampp\tmp\php27B6.tmp
+                    [error] => 0
+                    [size] => 538363
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 9999999999
+    [category] => Охрана труда
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Охрана труда
+            [new_category] => 
+            [subcategory] => 
+            [title] => 9999999999
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpE92F.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 33333333333
+    [category] => 99999999999999999
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => 99999999999999999
+            [subcategory] => 
+            [title] => 33333333333
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа.docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php1E2B.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 211111111111111
+    [category] => Прайс-лист на услуги техники с экипажем и оборудования
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Прайс-лист на услуги техники с экипажем и оборудования
+            [new_category] => 
+            [subcategory] => 
+            [title] => 211111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => tender_1778799044_________________.docx
+                    [full_path] => tender_1778799044_________________.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php3CA0.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 11111111111
+    [category] => орьроооооооооооооооо
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => орьроооооооооооооооо
+            [subcategory] => 
+            [title] => 11111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a079167421af_33333333333.docx
+                    [full_path] => 6a079167421af_33333333333.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php73AF.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 111111111111111111111
+    [category] => Сертификаты соответствия ИСМ
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Сертификаты соответствия ИСМ
+            [new_category] => 
+            [subcategory] => Политики АО 'Мосинжпроект' применяемые в АО 'УРСТ'
+            [title] => 111111111111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа.docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpFC63.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 11111111111111111
+    [category] => 111111111111111
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => 111111111111111
+            [subcategory] => 
+            [title] => 11111111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php2A98.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 11111111111111111111
+    [category] => Прайс-лист на услуги техники с экипажем и оборудования
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Прайс-лист на услуги техники с экипажем и оборудования
+            [new_category] => 
+            [subcategory] => 
+            [title] => 11111111111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => tender_1778799044_________________.docx
+                    [full_path] => tender_1778799044_________________.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpC5CB.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 11111111111111111111111111111111111111
+    [category] => 11111111111111111
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => 11111111111111111
+            [subcategory] => 
+            [title] => 11111111111111111111111111111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a079167421af_33333333333.docx
+                    [full_path] => 6a079167421af_33333333333.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpEA9A.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 1111111111111
+    [category] => Подрядным организациям
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Подрядным организациям
+            [new_category] => 
+            [subcategory] => 
+            [title] => 1111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа.docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpA8B9.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 111
+    [category] => 11111111111111
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => 11111111111111
+            [subcategory] => 
+            [title] => 111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [full_path] => 6a04ef99a1f69_ываывавыа (1).docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\phpCC50.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => ДАДАДА
+    [category] => Подрядным организациям
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Подрядным организациям
+            [new_category] => 
+            [subcategory] => 
+            [title] => ДАДАДА
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => 6a079167421af_33333333333.docx
+                    [full_path] => 6a079167421af_33333333333.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php9C20.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => НЕНЕ
+    [category] => ДАДА
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => ДАДА
+            [subcategory] => 
+            [title] => НЕНЕ
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => Реконструкция инженерных сетей.pdf
+                    [full_path] => Реконструкция инженерных сетей.pdf
+                    [type] => application/pdf
+                    [tmp_name] => C:\xampp\tmp\phpC796.tmp
+                    [error] => 0
+                    [size] => 538363
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 11111111111111
+    [category] => Подрядным организациям
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => Подрядным организациям
+            [new_category] => 
+            [subcategory] => 
+            [title] => 11111111111111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => Строительство тоннельного участка метро (3).pdf
+                    [full_path] => Строительство тоннельного участка метро (3).pdf
+                    [type] => application/pdf
+                    [tmp_name] => C:\xampp\tmp\php683A.tmp
+                    [error] => 0
+                    [size] => 489018
+                )
+
+        )
+
+)
+
+Array
+(
+    [title] => 1111
+    [category] => 111
+    [has_file] => yes
+    [file_error] => 0
+    [post_data] => Array
+        (
+            [category] => 111
+            [subcategory] => 
+            [title] => 1111
+        )
+
+    [files_data] => Array
+        (
+            [document_file] => Array
+                (
+                    [name] => tender_1778799044_________________.docx
+                    [full_path] => tender_1778799044_________________.docx
+                    [type] => application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                    [tmp_name] => C:\xampp\tmp\php8C6D.tmp
+                    [error] => 0
+                    [size] => 55578
+                )
+
+        )
+
+)
+
