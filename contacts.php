@@ -1,9 +1,4 @@
 <?php
-// Запускаем сессию только если она еще не активна
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 require_once 'includes/db.php';
 
 // Проверка авторизации
@@ -470,7 +465,7 @@ require_once 'includes/header.php';
                     </div>
                     <div class="field-hint" id="login_password_hint">Введите пароль</div>
                 </div>
-                <button type="submit" class="btn-primary" style="width: 100%;" id="loginSubmitBtn">Войти</button>
+                <button type="submit" class="btn-primary" style="width: 100%;" id="loginSubmitBtn" disabled>Войти</button>
             </form>
             <div class="text-center mt-4">
                 <span style="font-size: 0.8rem; color: #6b7896;">Нет аккаунта?</span>
@@ -549,7 +544,7 @@ require_once 'includes/header.php';
                     </label>
                     <div class="field-hint" id="reg_privacy_hint">Необходимо принять условия</div>
                 </div>
-                <button type="submit" class="btn-register-submit" style="width: 100%; background: #10b981; color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 600; border: none; cursor: pointer;" id="registerSubmitBtn">Зарегистрироваться</button>
+                <button type="submit" class="btn-register-submit" style="width: 100%; background: #10b981; color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 600; border: none; cursor: pointer;" id="registerSubmitBtn" disabled>Зарегистрироваться</button>
             </form>
             <div class="text-center mt-4">
                 <span style="font-size: 0.8rem; color: #6b7896;">Уже есть аккаунт?</span>
@@ -1131,15 +1126,6 @@ require_once 'includes/header.php';
         return result;
     }
     
-    function cleanPhoneNumber(phone) {
-        let cleaned = phone.replace(/\D/g, '');
-        if (cleaned.length === 0) return '';
-        if (cleaned[0] === '8') cleaned = '7' + cleaned.substring(1);
-        if (cleaned[0] !== '7') cleaned = '7' + cleaned;
-        if (cleaned.length > 11) cleaned = cleaned.substring(0, 11);
-        return cleaned;
-    }
-    
     // ========== ОБРАБОТКА ФОРМЫ ВХОДА (AJAX) ==========
     document.getElementById('loginFormAjax').addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -1192,67 +1178,34 @@ require_once 'includes/header.php';
         
         const fullname = document.getElementById('reg_fullname').value.trim();
         const email = document.getElementById('reg_email').value.trim();
-        const phoneRaw = document.getElementById('reg_phone').value;
+        const phone = document.getElementById('reg_phone').value;
         const company = document.getElementById('reg_company').value.trim();
         const password = document.getElementById('reg_password').value;
-        const confirmPassword = document.getElementById('reg_confirm_password').value;
-        const privacy = document.getElementById('reg_privacy').checked ? 1 : 0;
-        
-        // Очищаем телефон
-        const phone = cleanPhoneNumber(phoneRaw);
-        
         const messageDiv = document.getElementById('registerMessage');
+        
         const submitBtn = document.getElementById('registerSubmitBtn');
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<span class="loading-spinner"></span> Регистрация...';
         submitBtn.disabled = true;
         
         try {
-            const formData = new URLSearchParams();
-            formData.append('fullname', fullname);
-            formData.append('email', email);
-            formData.append('phone', phone);
-            formData.append('company', company);
-            formData.append('password', password);
-            formData.append('confirm_password', confirmPassword);
-            formData.append('privacy', privacy);
-            
             const response = await fetch('/urst/ajax_register.php', {
                 method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: formData.toString()
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `fullname=${encodeURIComponent(fullname)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&company=${encodeURIComponent(company)}&password=${encodeURIComponent(password)}`
             });
-            
             const result = await response.json();
             
             if (result.success) {
-                messageDiv.innerHTML = '<div class="alert-success">' + result.message + ' Перенаправление...</div>';
-                setTimeout(() => { 
-                    window.location.reload(); 
-                }, 1500);
+                messageDiv.innerHTML = '<div class="alert-success">Регистрация прошла успешно! Обновляем страницу...</div>';
+                setTimeout(() => { window.location.reload(); }, 1000);
             } else {
-                let errorHtml = '<div class="alert-error">';
-                if (result.errors) {
-                    errorHtml += '<ul style="margin: 0; padding-left: 20px;">';
-                    for (const [field, error] of Object.entries(result.errors)) {
-                        errorHtml += '<li>' + error + '</li>';
-                    }
-                    errorHtml += '</ul>';
-                } else if (result.message) {
-                    errorHtml += result.message;
-                } else {
-                    errorHtml += 'Ошибка при регистрации';
-                }
-                errorHtml += '</div>';
-                messageDiv.innerHTML = errorHtml;
+                messageDiv.innerHTML = '<div class="alert-error">' + result.message + '</div>';
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
             }
         } catch (error) {
-            console.error('Ошибка:', error);
-            messageDiv.innerHTML = '<div class="alert-error">Ошибка соединения. Проверьте интернет и повторите попытку.</div>';
+            messageDiv.innerHTML = '<div class="alert-error">Ошибка при регистрации. Попробуйте позже.</div>';
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
         }
@@ -1262,13 +1215,12 @@ require_once 'includes/header.php';
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
+            // Валидация перед отправкой (только для неавторизованных пользователей)
             <?php if (!$is_logged_in): ?>
-                if (typeof validateField === 'function') {
-                    validateField('fio');
-                    validateField('email');
-                    validateField('phone');
-                    validateField('message');
-                }
+                validateField('fio');
+                validateField('email');
+                validateField('phone');
+                validateField('message');
                 
                 const hasErrors = document.querySelectorAll('.field-error').length > 0;
                 if (hasErrors) {
@@ -1282,16 +1234,15 @@ require_once 'includes/header.php';
                 }
             <?php endif; ?>
             
+            // Показываем спиннер
             const submitBtn = contactForm.querySelector('button[type="submit"]');
-            if (submitBtn) {
-                const originalText = submitBtn.innerHTML;
-                submitBtn.innerHTML = '<span class="loading-spinner"></span> Отправка...';
-                submitBtn.disabled = true;
-            }
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Отправка...';
+            submitBtn.disabled = true;
         });
     }
     
-    // ========== ФУНКЦИИ ВАЛИДАЦИИ ДЛЯ ОСНОВНОЙ ФОРМЫ ==========
+    // ========== ФУНКЦИИ ВАЛИДАЦИИ ДЛЯ ОСНОВНОЙ ФОРМЫ (ТОЛЬКО ДЛЯ НЕАВТОРИЗОВАННЫХ) ==========
     <?php if (!$is_logged_in): ?>
     function validateField(fieldName) {
         const field = document.getElementById(fieldName);
@@ -1382,6 +1333,7 @@ require_once 'includes/header.php';
         }
     }
     
+    // Навешиваем обработчики для основной формы (только для неавторизованных)
     const fioField = document.getElementById('fio');
     const emailField = document.getElementById('email');
     const messageField = document.getElementById('message');
@@ -1400,9 +1352,7 @@ require_once 'includes/header.php';
     <?php endif; ?>
     
     // ========== ИНИЦИАЛИЗАЦИЯ ЯНДЕКС КАРТЫ ==========
-    if (typeof ymaps !== 'undefined') {
-        ymaps.ready(init);
-    }
+    ymaps.ready(init);
     
     function init() {
         var office1 = [55.768385, 37.567249];

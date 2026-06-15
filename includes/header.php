@@ -398,21 +398,20 @@ else $active_page = '';
             </nav>
             
             <div class="flex gap-3 items-center">
-                <button class="text-white/70 hover:text-white"><i class="fas fa-search text-lg"></i></button>
                 <?php if ($is_logged_in): ?>
                     <!-- ВЫПАДАЮЩИЙ ПРОФИЛЬ -->
                     <div class="profile-dropdown">
                         <div class="profile-trigger">
-    <div class="profile-avatar" style="background: <?= ($user_role === 'admin') ? '#f59e0b' : '#0066ff' ?>;">
-        <span>
-            <?php 
-                $username = $_SESSION['username'] ?? 'Пользователь';
-                $firstLetter = mb_strtoupper(mb_substr($username, 0, 1));
-                echo $firstLetter;
-            ?>
-        </span>
-    </div>
-</div>
+                            <div class="profile-avatar" style="background: <?= ($user_role === 'admin') ? '#f59e0b' : '#0066ff' ?>;">
+                                <span>
+                                    <?php 
+                                        $username = $_SESSION['username'] ?? 'Пользователь';
+                                        $firstLetter = mb_strtoupper(mb_substr($username, 0, 1));
+                                        echo $firstLetter;
+                                    ?>
+                                </span>
+                            </div>
+                        </div>
                         <div class="profile-dropdown-content">
                             <div class="profile-info">
                                 <span class="name"><?= htmlspecialchars($username) ?></span>

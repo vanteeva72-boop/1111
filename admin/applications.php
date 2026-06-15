@@ -544,7 +544,6 @@ function getCommentsHistory($pdo, $application_id) {
             font-size: 0.85rem;
             font-weight: 500;
             margin-top: 8px;
-            cursor: pointer;
         }
         
         .file-link:hover {
@@ -990,12 +989,6 @@ function getCommentsHistory($pdo, $application_id) {
                             <i class="fas fa-phone"></i>
                             <span><?= htmlspecialchars($app['phone']) ?></span>
                         </div>
-                        <?php if ($app['file_path']): ?>
-                        <div class="detail-row">
-                            <i class="fas fa-paperclip"></i>
-                            <span>Есть файл</span>
-                        </div>
-                        <?php endif; ?>
                     </div>
                     
                     <div class="app-footer">
@@ -1110,50 +1103,6 @@ function getCommentsHistory($pdo, $application_id) {
         }, 3000);
     }
     
-    // ========== ФУНКЦИЯ ДЛЯ ПРИНУДИТЕЛЬНОГО СКАЧИВАНИЯ ФАЙЛА ==========
-    async function downloadFile(filePath, fileName) {
-        if (!filePath) {
-            showAlert('Файл не найден', 'error');
-            return;
-        }
-        
-        showNotificationToast('⏳ Подготовка файла к скачиванию...');
-        
-        try {
-            const response = await fetch('/urst/admin/download_file.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'X-Requested-With': 'XMLHttpRequest'
-                },
-                body: `file_path=${encodeURIComponent(filePath)}`
-            });
-            
-            if (response.ok) {
-                const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = fileName;
-                document.body.appendChild(a);
-                a.click();
-                
-                setTimeout(() => {
-                    document.body.removeChild(a);
-                    window.URL.revokeObjectURL(url);
-                }, 100);
-                
-                showNotificationToast('✅ Файл успешно скачан!');
-            } else {
-                const result = await response.json();
-                showAlert(result.message || 'Ошибка при скачивании файла', 'error');
-            }
-        } catch (error) {
-            console.error('Download error:', error);
-            showAlert('Произошла ошибка при скачивании файла', 'error');
-        }
-    }
-    
     async function loadCommentsHistory(applicationId) {
         try {
             const response = await fetch(`/urst/admin/get_comments_history.php?app_id=${applicationId}`);
@@ -1186,6 +1135,7 @@ function getCommentsHistory($pdo, $application_id) {
     function openSidePanel(cardElement) {
         currentApplicationCard = cardElement;
         
+        // Получаем данные из data-атрибутов карточки
         currentApplicationData = {
             id: cardElement.dataset.id,
             status: cardElement.dataset.status,
@@ -1210,15 +1160,15 @@ function getCommentsHistory($pdo, $application_id) {
         
         let fileHtml = '';
         if (currentApplicationData.file_path && currentApplicationData.file_path !== '') {
-            const fileName = currentApplicationData.file_path.split('/').pop();
+            const fileUrl = '/urst/' + currentApplicationData.file_path;
             fileHtml = `
                 <div class="panel-section">
                     <div class="panel-section-title">Прикреплённые файлы</div>
-                    <a href="#" onclick="downloadFile('${currentApplicationData.file_path}', '${fileName}'); return false;" class="file-link">
+                    <a href="${fileUrl}" target="_blank" class="file-link">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M12 10v6m0 0l-3-3m3 3l3-3m-6 4H5a2 2 0 01-2-2V7a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V17a2 2 0 01-2 2z"/>
                         </svg>
-                        Скачать файл: ${escapeHtml(fileName)}
+                        Скачать файл
                     </a>
                 </div>
             `;
@@ -1234,6 +1184,7 @@ function getCommentsHistory($pdo, $application_id) {
             `;
         }
         
+        // Поле для комментария (всегда показываем)
         const commentFormHtml = `
             <div class="comment-box">
                 <label class="comment-label">Комментарий для участника</label>
@@ -1241,6 +1192,7 @@ function getCommentsHistory($pdo, $application_id) {
             </div>
         `;
         
+        // Кнопки действий (показываем всегда)
         const buttonsHtml = `
             <div class="action-buttons">
                 <div class="action-row">
@@ -1327,23 +1279,15 @@ function getCommentsHistory($pdo, $application_id) {
         document.getElementById('panelOverlay').classList.add('open');
         document.body.style.overflow = 'hidden';
         
+        // Загружаем историю комментариев
         loadCommentsHistoryIntoPanel(currentApplicationData.id);
     }
     
     async function loadCommentsHistoryIntoPanel(applicationId) {
-        const historyContainer = document.getElementById('historyContainer');
-        if (!historyContainer) return;
-        
-        historyContainer.innerHTML = '<div class="text-gray-500 text-sm">Загрузка истории...</div>';
-        
         try {
             const response = await fetch(`/urst/admin/get_comments_history.php?app_id=${applicationId}`);
-            
-            if (!response.ok) {
-                throw new Error('Ошибка загрузки истории');
-            }
-            
             const data = await response.json();
+            const historyContainer = document.getElementById('historyContainer');
             
             if (data.comments && data.comments.length > 0) {
                 let historyHtml = '';
@@ -1395,13 +1339,14 @@ function getCommentsHistory($pdo, $application_id) {
             }
         } catch (error) {
             console.error('Error loading history:', error);
-            historyContainer.innerHTML = '<div class="text-gray-500 text-sm">Ошибка загрузки истории</div>';
+            document.getElementById('historyContainer').innerHTML = '<div class="text-gray-500 text-sm">Ошибка загрузки истории</div>';
         }
     }
     
     function showConfirmModal(action) {
         pendingAction = action;
         
+        // Для корректировки предварительно сохраняем комментарий
         const comment = document.getElementById('adjustmentComment')?.value || '';
         currentComment = comment;
         
@@ -1435,6 +1380,7 @@ function getCommentsHistory($pdo, $application_id) {
     }
     
     function updateApplicationStatus(applicationId, newStatus, adminComment = null, updatedApp = null) {
+        // Обновляем статус в карточке
         const card = document.querySelector(`.application-card[data-id="${applicationId}"]`);
         if (card) {
             card.dataset.status = newStatus;
@@ -1467,17 +1413,20 @@ function getCommentsHistory($pdo, $application_id) {
                 statusBadge.className = `badge ${statusClass} status-badge-${applicationId}`;
             }
             
+            // Обновляем аватар
             const avatar = card.querySelector('.app-avatar');
             if (avatar) {
                 avatar.style.background = `${statusColor}20`;
                 avatar.style.color = statusColor;
             }
             
+            // Обновляем комментарий в data-атрибуте
             if (adminComment !== null) {
                 card.dataset.adminComment = adminComment;
             }
         }
         
+        // Обновляем статус в открытой панели
         const panelStatusBadge = document.getElementById('panelStatusBadge');
         if (panelStatusBadge) {
             let newStatusText = '';
@@ -1499,9 +1448,11 @@ function getCommentsHistory($pdo, $application_id) {
             panelStatusBadge.className = `status-badge-large ${newStatusClass}`;
         }
         
+        // Обновляем последний комментарий в панели
         if (adminComment !== null && adminComment !== '') {
             let adminCommentDiv = document.querySelector('.admin-comment');
             if (!adminCommentDiv) {
+                // Создаём новый блок, если его нет
                 const historySection = document.getElementById('historySection');
                 if (historySection && historySection.nextSibling) {
                     const newCommentHtml = `
@@ -1520,8 +1471,10 @@ function getCommentsHistory($pdo, $application_id) {
             }
         }
         
+        // Обновляем историю комментариев
         loadCommentsHistoryIntoPanel(applicationId);
         
+        // Очищаем поле комментария
         const commentTextarea = document.getElementById('adjustmentComment');
         if (commentTextarea) {
             commentTextarea.value = '';
@@ -1535,12 +1488,14 @@ function getCommentsHistory($pdo, $application_id) {
         const applicationId = currentApplicationData.id;
         const action = pendingAction;
         
+        // Закрываем модальное окно
         let modalId = '';
         if (action === 'approve') modalId = 'modalApprove';
         else if (action === 'reject') modalId = 'modalReject';
         else if (action === 'adjustment') modalId = 'modalAdjustment';
         closeModal(modalId);
         
+        // Показываем индикатор загрузки на кнопках
         const buttons = document.querySelectorAll('.btn-approve, .btn-reject, .btn-adjustment');
         buttons.forEach(btn => {
             btn.classList.add('btn-loading');
@@ -1577,6 +1532,7 @@ function getCommentsHistory($pdo, $application_id) {
             console.error('Error:', error);
             showAlert('Произошла ошибка при отправке запроса', 'error');
         } finally {
+            // Убираем индикатор загрузки
             buttons.forEach(btn => {
                 btn.classList.remove('btn-loading');
                 btn.disabled = false;
@@ -1607,6 +1563,7 @@ function getCommentsHistory($pdo, $application_id) {
         });
     }
     
+    // Назначаем обработчики для кнопок подтверждения
     document.getElementById('confirmApproveBtn')?.addEventListener('click', function() {
         submitAction();
     });
@@ -1619,6 +1576,7 @@ function getCommentsHistory($pdo, $application_id) {
         submitAction();
     });
     
+    // Назначаем обработчики для карточек
     document.querySelectorAll('.application-card').forEach(card => {
         card.addEventListener('click', function(e) {
             if (!this.closest('.modal-overlay')) {
@@ -1627,6 +1585,7 @@ function getCommentsHistory($pdo, $application_id) {
         });
     });
     
+    // Закрытие модалок по клавише Escape
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
             const modals = ['modalApprove', 'modalReject', 'modalAdjustment'];
@@ -1642,6 +1601,7 @@ function getCommentsHistory($pdo, $application_id) {
         }
     });
     
+    // Закрытие модалок по клику на оверлей
     document.querySelectorAll('.modal-overlay').forEach(overlay => {
         overlay.addEventListener('click', function(e) {
             if (e.target === this) {

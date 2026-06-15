@@ -120,7 +120,6 @@ require_once 'includes/header.php';
     /* Стили для карточки "Обсудить проект" */
     .discuss-card {
         transition: all 0.3s ease;
-        cursor: pointer; /* Добавляем курсор pointer */
     }
     
     .discuss-card:hover {
@@ -213,10 +212,8 @@ require_once 'includes/header.php';
                 <h3 class="font-bold text-gray-800 mb-2">Проектирование</h3>
                 <p class="text-sm text-gray-500 leading-relaxed">Разработка строительных проектов любой сложности.</p>
             </div>
-            <!-- Обсудить проект - добавлен onclick для перехода на страницу контактов -->
-            <div class="discuss-card p-6 rounded-2xl flex flex-col justify-between cursor-pointer transition-all duration-300" 
-                 style="background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);"
-                 onclick="location.href='/urst/contacts.php'">
+            <!-- Обсудить проект -->
+            <div class="discuss-card p-6 rounded-2xl flex flex-col justify-between cursor-pointer transition-all duration-300" style="background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);">
                 <div>
                     <div class="w-11 h-11 bg-white/15 rounded-xl flex items-center justify-center mb-4 transition-all duration-300">
                         <i class="fas fa-comment text-white text-xl"></i>
@@ -278,20 +275,5 @@ require_once 'includes/header.php';
         </div>
     </div>
 </section>
-
-<!-- Добавляем небольшой JavaScript для обработки кликов (на случай, если нужна аналитика) -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Находим карточку "Обсудить проект"
-    const discussCard = document.querySelector('.discuss-card');
-    if (discussCard) {
-        // Уже есть onclick в HTML, но добавим дополнительную обработку при необходимости
-        discussCard.addEventListener('click', function(e) {
-            // Можно добавить аналитику или другие действия
-            console.log('Переход на страницу контактов для обсуждения проекта');
-        });
-    }
-});
-</script>
 
 <?php require_once 'includes/footer.php'; ?>
